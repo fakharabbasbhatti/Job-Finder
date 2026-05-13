@@ -6,7 +6,8 @@ const SearchBar = () => {
   const dispatch = useDispatch();
 
   return (
-    <div className="w-full max-w-2xl mx-auto flex items-center gap-3 px-5 py-3 rounded-2xl 
+    /* Changed rounded-2xl to rounded-md */
+    <div className="w-full max-w-2xl mx-auto flex items-center gap-3 px-5 py-3 rounded-md 
       /* Modern Border & Background */
       border border-emerald-500/20 bg-slate-800/40 backdrop-blur-sm shadow-lg 
       /* Focus Effect: Sky Blue Glow */

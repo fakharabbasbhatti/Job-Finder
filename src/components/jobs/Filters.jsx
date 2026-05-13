@@ -9,14 +9,16 @@ const Filters = () => {
   const categories = ["all", "software", "design", "marketing"];
 
   return (
-    <div className="w-full max-w-xs p-6 bg-slate-900/50 backdrop-blur-md border border-emerald-500/20 rounded-2xl shadow-xl">
+    /* Changed rounded-2xl to rounded-md */
+    <div className="w-full max-w-xs p-6 bg-slate-900/50 backdrop-blur-md border border-emerald-500/20 rounded-md shadow-xl">
       
       {/* Title with Sky Blue underline accent */}
       <div className="mb-6">
         <h2 className="text-xl font-extrabold text-white tracking-tight">
           Category
         </h2>
-        <div className="h-1 w-10 bg-sky-400 rounded-full mt-1"></div>
+        {/* Changed rounded-full to rounded-md */}
+        <div className="h-1 w-10 bg-sky-400 rounded-md mt-1"></div>
       </div>
 
       {/* Buttons */}
@@ -28,7 +30,8 @@ const Filters = () => {
             <button
               key={cat}
               onClick={() => dispatch(setCategory(cat))}
-              className={`w-full text-left px-5 py-3 rounded-xl text-sm font-semibold capitalize
+              /* Changed rounded-xl to rounded-md */
+              className={`w-full text-left px-5 py-3 rounded-md text-sm font-semibold capitalize
                 transition-all duration-300 border
                 ${
                   isActive
@@ -39,7 +42,8 @@ const Filters = () => {
               <div className="flex justify-between items-center">
                 {cat}
                 {isActive && (
-                  <span className="w-2 h-2 rounded-full bg-white shadow-[0_0_8px_white]"></span>
+                  /* Changed rounded-full to rounded-md */
+                  <span className="w-2 h-2 rounded-md bg-white shadow-[0_0_8px_white]"></span>
                 )}
               </div>
             </button>

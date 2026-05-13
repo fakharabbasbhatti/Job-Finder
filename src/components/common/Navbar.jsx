@@ -22,7 +22,8 @@ const Navbar = () => {
         
         {/* Logo - Green Icon with Sky Text */}
         <Link to="/" className="flex items-center gap-2 font-extrabold text-2xl group">
-          <div className="p-2 bg-emerald-500/10 rounded-lg group-hover:bg-emerald-500/20 transition-colors">
+          {/* Changed rounded-lg to rounded-md */}
+          <div className="p-2 bg-emerald-500/10 rounded-md group-hover:bg-emerald-500/20 transition-colors">
             <FaBriefcase className="text-emerald-500" />
           </div>
           <span className="tracking-tight text-white">
@@ -35,17 +36,18 @@ const Navbar = () => {
           <Link to="/" className={navLinkClass("/")}>
             Home
             {location.pathname === "/" && (
-              <span className="absolute left-0 -bottom-1 w-full h-[2px] bg-gradient-to-r from-emerald-500 to-sky-500 rounded-full"></span>
+              /* Changed rounded-full to rounded-md */
+              <span className="absolute left-0 -bottom-1 w-full h-[2px] bg-gradient-to-r from-emerald-500 to-sky-500 rounded-md"></span>
             )}
           </Link>
 
           <Link to="/saved" className={navLinkClass("/saved")}>
             Saved
             {location.pathname === "/saved" && (
-              <span className="absolute left-0 -bottom-1 w-full h-[2px] bg-gradient-to-r from-emerald-500 to-sky-500 rounded-full"></span>
+              /* Changed rounded-full to rounded-md */
+              <span className="absolute left-0 -bottom-1 w-full h-[2px] bg-gradient-to-r from-emerald-500 to-sky-500 rounded-md"></span>
             )}
           </Link>
-
           
         </div>
       </div>

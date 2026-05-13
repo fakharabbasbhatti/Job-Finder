@@ -32,10 +32,11 @@ const JobDetail = () => {
           Back to Career Listings
         </Link>
 
-        {/* Main Card with Glassmorphism */}
-        <div className="p-8 rounded-3xl border border-emerald-500/10 bg-slate-900/40 backdrop-blur-xl shadow-2xl relative overflow-hidden">
-          {/* Background Decorative Glow */}
-          <div className="absolute -top-24 -right-24 w-48 h-48 bg-emerald-500/10 blur-[80px] rounded-full"></div>
+        {/* Main Card with Glassmorphism - Changed rounded-3xl to rounded-md */}
+        <div className="p-8 rounded-md border border-emerald-500/10 bg-slate-900/40 backdrop-blur-xl shadow-2xl relative overflow-hidden">
+          
+          {/* Background Decorative Glow - Changed rounded-full to rounded-md */}
+          <div className="absolute -top-24 -right-24 w-48 h-48 bg-emerald-500/10 blur-[80px] rounded-md"></div>
 
           <div className="relative z-10">
             {/* Title & Company */}
@@ -44,21 +45,22 @@ const JobDetail = () => {
             </h1>
             
             <div className="flex items-center gap-3 mt-4 text-emerald-400 font-medium text-lg">
-              <div className="p-2 bg-emerald-500/10 rounded-lg">
+              {/* Changed rounded-lg to rounded-md */}
+              <div className="p-2 bg-emerald-500/10 rounded-md">
                 <FaBuilding />
               </div>
               {job.company_name}
             </div>
 
-            {/* Modern Tags */}
+            {/* Modern Tags - All rounded-lg changed to rounded-md */}
             <div className="flex gap-3 mt-6 flex-wrap">
-              <span className="flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-lg uppercase tracking-wider">
+              <span className="flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-md uppercase tracking-wider">
                 <FaGlobe className="text-xs" /> Remote
               </span>
-              <span className="flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 bg-sky-500/10 text-sky-400 border border-sky-500/20 rounded-lg uppercase tracking-wider">
+              <span className="flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 bg-sky-500/10 text-sky-400 border border-sky-500/20 rounded-md uppercase tracking-wider">
                 <FaBriefcase className="text-xs" /> Full-time
               </span>
-              <span className="flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 bg-amber-500/10 text-amber-500 border border-amber-500/20 rounded-lg uppercase tracking-wider">
+              <span className="flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 bg-amber-500/10 text-amber-500 border border-amber-500/20 rounded-md uppercase tracking-wider">
                 <FaBolt className="text-xs" /> Urgent Hire
               </span>
             </div>
@@ -71,13 +73,13 @@ const JobDetail = () => {
               </div>
             </div>
 
-            {/* Action Buttons */}
+            {/* Action Buttons - All rounded-2xl changed to rounded-md */}
             <div className="mt-12 flex flex-col sm:flex-row gap-4">
-              <button className="flex-1 px-8 py-4 rounded-2xl bg-emerald-500 text-white font-bold hover:bg-emerald-400 hover:shadow-[0_10px_20px_-10px_rgba(16,185,129,0.5)] transition-all duration-300 transform hover:-translate-y-1">
+              <button className="flex-1 px-8 py-4 rounded-md bg-emerald-500 text-white font-bold hover:bg-emerald-400 hover:shadow-[0_10px_20px_-10px_rgba(16,185,129,0.5)] transition-all duration-300 transform hover:-translate-y-1">
                 Apply for this Position
               </button>
 
-              <button className="px-8 py-4 rounded-2xl bg-slate-800 text-slate-300 font-bold border border-slate-700 hover:bg-slate-700 hover:text-white transition-all duration-300">
+              <button className="px-8 py-4 rounded-md bg-slate-800 text-slate-300 font-bold border border-slate-700 hover:bg-slate-700 hover:text-white transition-all duration-300">
                 Save for Later
               </button>
             </div>

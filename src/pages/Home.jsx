@@ -53,7 +53,8 @@ const Home = () => {
 
           {/* Search Section with glowing effect */}
           <div className="mb-12 relative">
-            <div className="absolute inset-0 bg-sky-500/5 blur-3xl rounded-full"></div>
+            {/* Changed rounded-full to rounded-md */}
+            <div className="absolute inset-0 bg-sky-500/5 blur-3xl rounded-md"></div>
             <SearchBar />
           </div>
 
@@ -65,8 +66,8 @@ const Home = () => {
               <div className="lg:sticky lg:top-28">
                 <Filters />
                 
-                {/* Visual Hint for Users */}
-                <div className="mt-6 p-4 rounded-2xl border border-sky-500/10 bg-sky-500/5">
+                {/* Visual Hint for Users - Changed rounded-2xl to rounded-md */}
+                <div className="mt-6 p-4 rounded-md border border-sky-500/10 bg-sky-500/5">
                   <p className="text-xs text-sky-400 font-medium">
                     Pro Tip: Use filters to narrow down your dream job search!
                   </p>
@@ -86,7 +87,8 @@ const Home = () => {
                 <>
                   {/* Empty State */}
                   {currentJobs.length === 0 ? (
-                    <div className="text-center py-32 bg-slate-900/20 rounded-3xl border border-dashed border-slate-700">
+                    /* Changed rounded-3xl to rounded-md */
+                    <div className="text-center py-32 bg-slate-900/20 rounded-md border border-dashed border-slate-700">
                       <span className="text-5xl mb-4 block">🔍</span>
                       <h3 className="text-xl font-bold text-white">No jobs found</h3>
                       <p className="text-slate-400 mt-2">Try adjusting your search or filters.</p>

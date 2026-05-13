@@ -3,7 +3,8 @@ import { Link } from "react-router-dom";
 
 const JobCard = ({ job, isSaved, handleSave }) => {
   return (
-    <div className="group relative bg-slate-900/40 backdrop-blur-md border border-emerald-500/10 p-6 rounded-xl 
+    /* Changed rounded-xl to rounded-md */
+    <div className="group relative bg-slate-900/40 backdrop-blur-md border border-emerald-500/10 p-6 rounded-md 
       hover:border-emerald-500/40 hover:shadow-[0_10px_30px_-15px_rgba(16,185,129,0.3)] 
       transition-all duration-500">
       
@@ -19,8 +20,8 @@ const JobCard = ({ job, isSaved, handleSave }) => {
         )}
       </button>
 
-      {/* Badge: Job Type */}
-      <span className="inline-block px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 mb-4">
+      {/* Badge: Job Type - Changed rounded-full to rounded-md */}
+      <span className="inline-block px-3 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 mb-4">
         {job.type || "Full Time"}
       </span>
 
