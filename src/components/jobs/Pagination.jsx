@@ -5,9 +5,8 @@ const Pagination = ({ totalPages, currentPage = 1 }) => {
   const dispatch = useDispatch();
 
   return (
-    <div className="flex flex-wrap justify-center items-center gap-2 mt-6">
-
-      {/* Pages */}
+    <div className="flex flex-wrap justify-center items-center gap-3 mt-10 mb-6">
+      
       {[...Array(totalPages)].map((_, i) => {
         const page = i + 1;
         const isActive = page === currentPage;
@@ -16,13 +15,21 @@ const Pagination = ({ totalPages, currentPage = 1 }) => {
           <button
             key={i}
             onClick={() => dispatch(setPage(page))}
-            className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300
+            className={`relative px-5 py-2.5 rounded-xl text-sm font-bold transition-all duration-300 transform
               ${
                 isActive
-                  ? "bg-orange-500 text-white shadow-md scale-105"
-                  : "bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-white hover:bg-orange-500 hover:text-white"
+                  ? "bg-emerald-500 text-white shadow-[0_0_20px_rgba(16,185,129,0.4)] scale-110 z-10"
+                  : "bg-slate-800/50 text-gray-400 border border-emerald-500/10 hover:border-sky-400 hover:text-sky-400 hover:bg-sky-400/5"
               }`}
           >
+            {/* Active page indicator dot */}
+            {isActive && (
+              <span className="absolute -top-1 -right-1 flex h-3 w-3">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-3 w-3 bg-sky-500"></span>
+              </span>
+            )}
+            
             {page}
           </button>
         );

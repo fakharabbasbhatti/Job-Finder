@@ -6,21 +6,31 @@ const SearchBar = () => {
   const dispatch = useDispatch();
 
   return (
-    <div className="w-full max-w-2xl mx-auto flex items-center gap-3 px-4 py-2 rounded-xl 
-      border border-gray-300 bg-white shadow-sm 
-      focus-within:ring-2 focus-within:ring-orange-400 focus-within:border-orange-400 
-      transition-all duration-300">
+    <div className="w-full max-w-2xl mx-auto flex items-center gap-3 px-5 py-3 rounded-2xl 
+      /* Modern Border & Background */
+      border border-emerald-500/20 bg-slate-800/40 backdrop-blur-sm shadow-lg 
+      /* Focus Effect: Sky Blue Glow */
+      focus-within:ring-2 focus-within:ring-sky-400/50 focus-within:border-sky-400 
+      /* Smooth Transitions */
+      transition-all duration-300 group">
 
-      {/* Search Icon */}
-      <FaSearch className="text-gray-400 text-sm" />
+      {/* Search Icon - Changes color on focus */}
+      <FaSearch className="text-gray-400 group-focus-within:text-emerald-400 transition-colors" />
 
       {/* Input Field */}
       <input
         type="text"
         placeholder="Search jobs, companies..."
         onChange={(e) => dispatch(setSearch(e.target.value))}
-        className="w-full bg-transparent outline-none text-gray-700 placeholder-gray-400 text-sm"
+        className="w-full bg-transparent outline-none text-gray-100 placeholder-gray-500 text-base"
       />
+
+      {/* Decorative Gradient Line (Optional) */}
+      <div className="hidden md:block h-6 w-[1px] bg-gray-700 mx-2"></div>
+      
+      <button className="hidden md:block text-xs font-bold uppercase tracking-wider text-emerald-500 hover:text-sky-400 transition-colors">
+        Find
+      </button>
     </div>
   );
 };

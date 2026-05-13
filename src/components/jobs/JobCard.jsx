@@ -1,69 +1,53 @@
-import { useDispatch } from "react-redux";
-import { saveJob } from "../../features/jobs/jobsSlice";
-import { FaHeart, FaBuilding } from "react-icons/fa";
+import { FaMapMarkerAlt, FaRegBookmark, FaBookmark } from "react-icons/fa";
 import { Link } from "react-router-dom";
 
-const JobCard = ({ job }) => {
-  const dispatch = useDispatch();
-
+const JobCard = ({ job, isSaved, handleSave }) => {
   return (
-    <div
-      data-aos="fade-up"
-      className="group p-5 rounded-2xl border border-gray-200 dark:border-gray-700 
-      bg-white dark:bg-gray-800 shadow-sm 
-      hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
-    >
-      {/* Title */}
-      <h2 className="text-lg font-semibold text-gray-800 dark:text-white group-hover:text-orange-500 transition">
+    <div className="group relative bg-slate-900/40 backdrop-blur-md border border-emerald-500/10 p-6 rounded-xl 
+      hover:border-emerald-500/40 hover:shadow-[0_10px_30px_-15px_rgba(16,185,129,0.3)] 
+      transition-all duration-500">
+      
+      {/* Save Button */}
+      <button 
+        onClick={() => handleSave(job)}
+        className="absolute top-5 right-5 text-xl transition-transform active:scale-125"
+      >
+        {isSaved ? (
+          <FaBookmark className="text-emerald-500 shadow-sm" />
+        ) : (
+          <FaRegBookmark className="text-gray-500 hover:text-sky-400" />
+        )}
+      </button>
+
+      {/* Badge: Job Type */}
+      <span className="inline-block px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 mb-4">
+        {job.type || "Full Time"}
+      </span>
+
+      {/* Content */}
+      <h3 className="text-xl font-bold text-white group-hover:text-sky-400 transition-colors duration-300">
         {job.title}
-      </h2>
+      </h3>
+      
+      <p className="text-gray-400 text-sm mt-1 mb-4 flex items-center gap-1">
+        <span className="text-emerald-500/80 font-medium">{job.company}</span> 
+        <span className="text-gray-600 px-1">•</span>
+        <span className="flex items-center gap-1"><FaMapMarkerAlt className="text-xs" /> {job.location}</span>
+      </p>
 
-      {/* Company */}
-      <div className="flex items-center gap-2 mt-1 text-gray-500 text-sm">
-        <FaBuilding className="text-gray-400" />
-        {job.company_name}
-      </div>
-
-      {/* Tags */}
-      <div className="flex gap-2 mt-3 flex-wrap">
-        <span className="text-xs px-2 py-1 bg-green-100 text-green-700 rounded-full">
-          Remote
-        </span>
-        <span className="text-xs px-2 py-1 bg-blue-100 text-blue-700 rounded-full">
-          Full-time
-        </span>
-      </div>
-
-      {/* Footer */}
-      <div className="flex items-center justify-between mt-5">
-
-        {/* Salary */}
-        <span className="text-sm font-semibold text-orange-500">
-          $60k - $100k
-        </span>
-
-        <div className="flex items-center gap-3">
-
-          {/* View Link */}
-          <Link
-            to={`/job/${job.id}`}
-            className="text-sm text-orange-500 hover:text-orange-600 transition"
-          >
-            View →
-          </Link>
-
-          {/* Save Button */}
-          <button
-            onClick={() => dispatch(saveJob(job))}
-            className="flex items-center gap-2 px-3 py-2 rounded-lg 
-            bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-white 
-            hover:bg-red-100 hover:text-red-500 transition-all duration-300"
-          >
-            <FaHeart className="text-red-500 group-hover:scale-110 transition" />
-            Save
-          </button>
-
+      {/* Salary & Details Row */}
+      <div className="flex items-center justify-between mt-6 pt-4 border-t border-gray-800">
+        <div>
+          <p className="text-xs text-gray-500 uppercase font-semibold">Salary</p>
+          <p className="text-white font-bold">{job.salary || "$40k - $60k"}</p>
         </div>
+
+        <Link 
+          to={`/job/${job.id}`}
+          className="px-5 py-2 bg-sky-500 hover:bg-emerald-500 text-white text-sm font-bold rounded-md transition-all duration-300 shadow-lg shadow-sky-500/20"
+        >
+          View Details
+        </Link>
       </div>
     </div>
   );
